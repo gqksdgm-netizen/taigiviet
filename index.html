@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcf8f2">
+<meta name="description" content="Luyện lượng từ tiếng Đài qua từ Hán Việt, chữ Hán và chữ La-tinh Đài La.">
+<title>Học lượng từ tiếng Đài · 從漢越詞學習台語量詞</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fcf8f2; --paper: #fffdf9; --pink: #d93974; --deep: #a72956;
+  --pink-light: #fbe6ed; --pink-soft: #f6d8e2; --ink: #302a28;
+  --muted: #806c70; --border: #e9d6d8; --success: #286846;
+  --success-bg: #e7f4e9; --error: #a23746; --error-bg: #fbe8ea;
+  --shadow: 0 16px 50px rgba(104, 57, 62, .07);
+  font-family: "Noto Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", system-ui, sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); min-height: 100dvh; }
+button { font: inherit; cursor: pointer; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #b85376; outline-offset: 4px; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1040px; margin: auto; padding: 28px 32px 42px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 36px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; }
+.flower { color: var(--pink); font-size: 27px; line-height: 1; }
+.brand-zh { color: var(--muted); font-size: 12px; font-weight: 500; display: block; margin-top: 2px; }
+.ghost { background: transparent; border: 1px solid var(--border); border-radius: 12px; padding: 10px 15px; font-weight: 650; font-size: 14px; color: var(--deep); }
+.ghost:hover { background: var(--pink-light); }
+.card { background: var(--paper); border: 1px solid var(--border); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; }
+.home-card { padding: 54px 48px 42px; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+h1, h2, p { margin: 0; }
+.hero h1 { font-size: clamp(29px, 4.6vw, 47px); line-height: 1.19; letter-spacing: -.045em; font-weight: 800; max-width: 610px; }
+.subtitle { margin-top: 14px; font-size: 21px; color: var(--deep); font-weight: 650; }
+.hero-meaning { color: var(--muted); margin-top: 15px; font-size: 15px; line-height: 1.7; }
+.hero-meaning span { display: block; font-size: 13px; }
+.hero-character { color: #e9a4bc; font-size: clamp(100px, 18vw, 175px); font-family: "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; font-weight: 800; line-height: 1; padding: 10px 16px 16px; }
+.stage-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 35px 0 30px; }
+.stage-preview { padding: 19px 17px; background: #fdf4f5; border-radius: 16px; border: 1px solid #f0dbe0; min-height: 112px; display: flex; flex-direction: column; gap: 7px; }
+.stage-label { color: var(--deep); font-size: 12px; font-weight: 750; }
+.stage-preview strong { font-size: 17px; line-height: 1.4; }
+.stage-preview small { color: var(--muted); font-size: 13px; }
+.primary { min-height: 54px; border-radius: 13px; border: 1px solid var(--pink); background: var(--pink); color: white; padding: 13px 24px; font-size: 17px; font-weight: 750; transition: background .15s, transform .15s; }
+.primary:hover { background: var(--deep); border-color: var(--deep); transform: translateY(-1px); }
+.primary:active { transform: translateY(0); }
+.home-actions { display: flex; align-items: center; gap: 20px; }
+.home-actions .primary { min-width: 230px; }
+.meta { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.meta span { display: block; }
+.sources { margin: 18px 4px 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
+.sources summary { width: fit-content; cursor: pointer; }
+.sources ul { padding-left: 21px; margin: 10px 0 5px; }
+.sources a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.progress-header { margin: 0 0 18px; }
+.progress-stages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+.progress-unit { color: var(--muted); min-width: 0; }
+.progress-unit .track { height: 6px; border-radius: 8px; background: #eadfe0; overflow: hidden; margin-top: 8px; }
+.progress-unit .fill { height: 100%; border-radius: 8px; background: var(--pink); transition: width .25s ease; }
+.progress-unit.active { color: var(--deep); font-weight: 700; }
+.progress-unit.complete { color: var(--ink); }
+.progress-unit .name { display: block; font-size: 12px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.progress-unit .zh { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.game-card { padding: 28px 38px 25px; min-height: 520px; display: flex; flex-direction: column; }
+.game-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
+.kicker { color: var(--deep); font-weight: 750; font-size: 13px; }
+.question-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.instruction { margin-top: 7px; font-size: clamp(17px, 2.6vw, 23px); font-weight: 750; line-height: 1.4; }
+.instruction-zh { color: var(--muted); font-size: 14px; margin-top: 5px; line-height: 1.45; }
+.prompt { text-align: center; margin: 25px auto 27px; width: 100%; min-height: 165px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.prompt-label { color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.bigword { font-size: clamp(54px, 10vw, 89px); font-weight: 800; line-height: 1.12; color: var(--deep); letter-spacing: -.04em; }
+.bigword.han { font-size: clamp(75px, 12vw, 110px); letter-spacing: 0; }
+.example { font-size: clamp(21px, 4.0vw, 29px); margin-top: 12px; line-height: 1.4; }
+.example em { font-style: normal; color: var(--deep); font-weight: 750; }
+.fill-prompt { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.fill-vn { font-size: clamp(23px, 4.4vw, 34px); font-weight: 700; line-height: 1.3; }
+.fill-vn em { color: var(--deep); font-style: normal; text-decoration: underline; text-decoration-color: #e5a7b9; text-underline-offset: 6px; }
+.fill-pair { background: #fdf3f4; border-radius: 18px; border: 1px solid #f1dbe2; padding: 14px 24px 17px; width: 100%; max-width: 610px; }
+.fill-han { font-family: "Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif; font-size: clamp(32px, 5.6vw, 48px); font-weight: 750; letter-spacing: .04em; line-height: 1.3; }
+.fill-roman { font-size: clamp(23px, 4.0vw, 30px); margin-top: 6px; line-height: 1.5; }
+.blank { display: inline-flex; align-items: center; justify-content: center; color: var(--deep); border-bottom: 3px solid #d98ca7; min-width: 1.5em; height: 1.18em; vertical-align: baseline; padding: 0 .2em; margin: 0 .08em; font-weight: 750; }
+.blank.roman-blank { min-width: 3em; border-bottom-width: 2px; height: 1.2em; margin: 0 .12em; }
+.blank.revealed { border-color: var(--success); color: var(--success); }
+.choice-label { font-size: 12px; color: var(--muted); font-weight: 650; margin-bottom: 11px; }
+.choices { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 11px; }
+.choice { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fffefa; border: 1.5px solid #decbd0; border-radius: 15px; min-height: 80px; padding: 11px 5px 12px; transition: background .14s ease, border-color .14s ease, transform .14s; font-size: clamp(21px, 3.2vw, 32px); font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; }
+.choice.han-choice { font-size: clamp(29px, 5vw, 41px); }
+.choice:not(:disabled):hover { background: #fff0f5; border-color: #bc6685; transform: translateY(-2px); }
+.choice.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+.choice.incorrect { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+.choice.dimmed { opacity: .57; }
+.choice-key { font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+.choice-status { font-size: 11px; margin-top: 6px; font-weight: 650; }
+.feedback { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; background: #f9f5f1; border-radius: 16px; padding: 15px 18px; margin-top: 18px; min-height: 108px; }
+.feedback.good { background: var(--success-bg); }
+.feedback.bad { background: var(--error-bg); }
+.feedback-title { color: var(--success); font-size: 14px; font-weight: 750; }
+.feedback.bad .feedback-title { color: var(--error); }
+.chain { font-size: 22px; margin-top: 7px; color: var(--ink); line-height: 1.5; font-weight: 750; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.chain .arrow { font-weight: 450; color: var(--muted); }
+.feedback-example { margin-top: 5px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.feedback .primary { font-size: 14px; min-height: 49px; padding: 10px 18px; white-space: nowrap; }
+.game-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 18px; font-size: 12px; color: var(--muted); }
+.game-footer strong { color: var(--deep); font-weight: 700; }
+.transition-card, .result-card { padding: 38px 40px; }
+.transition-card { max-width: 800px; margin: auto; text-align: center; }
+.transition-card h2, .result-card h2 { font-size: clamp(24px, 4.6vw, 34px); font-weight: 800; line-height: 1.3; letter-spacing: -.025em; margin-top: 8px; }
+.zh-sub { color: var(--muted); font-size: 16px; margin-top: 7px; }
+.score-big { font-variant-numeric: tabular-nums; font-size: clamp(56px, 9vw, 85px); line-height: 1.1; font-weight: 800; color: var(--deep); letter-spacing: -.07em; margin: 17px 0 6px; }
+.score-big span { font-size: .44em; color: var(--muted); letter-spacing: 0; }
+.transition-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 26px; }
+.word-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; background: #f9eee9; border-radius: 12px; color: var(--ink); font-size: 14px; }
+.word-chip span { color: var(--deep); font-weight: 750; }
+.transition-next { margin: 24px 0 20px; line-height: 1.6; color: var(--muted); }
+.transition-next strong { color: var(--ink); display: block; font-size: 17px; }
+.result-hero { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.result-hero .score-big { margin: 0; white-space: nowrap; }
+.result-stages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 28px 0 25px; }
+.result-stage { background: #fbf2f3; border: 1px solid #f0dce1; border-radius: 14px; padding: 17px; }
+.result-stage strong { display: block; font-size: 30px; color: var(--deep); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.result-stage small { font-size: 12px; color: var(--muted); line-height: 1.4; display: block; }
+.result-section { border-top: 1px solid var(--border); padding-top: 21px; margin-top: 20px; }
+.result-section h3 { font-size: 19px; margin: 0 0 12px; }
+.mistakes { display: flex; flex-direction: column; gap: 8px; }
+.mistake-row { background: #fdf7f4; border: 1px solid #f0e2df; border-radius: 12px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.mistake-word { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.mistake-detail { color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.45; }
+.mistake-row .answer-text { color: var(--success); font-weight: 750; font-size: 19px; text-align: right; min-width: 60px; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
+.result-actions .ghost { font-size: 15px; padding: 12px 20px; }
+.notice { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 10px; }
+@media (max-width: 650px) {
+  .wrap { padding: 18px 16px 30px; }
+  .topbar { margin-bottom: 22px; align-items: center; gap: 8px; }
+  .brand { font-size: 13px; gap: 7px; }
+  .brand-zh { font-size: 11px; }
+  .flower { font-size: 23px; }
+  .ghost { padding: 9px 11px; font-size: 12px; }
+  .home-card { padding: 28px 22px; }
+  .hero { gap: 1px; }
+  .hero-character { font-size: clamp(71px, 18vw, 100px); padding: 0; }
+  .hero h1 { font-size: clamp(26px, 6vw, 36px); }
+  .subtitle { font-size: 17px; line-height: 1.45; margin-top: 9px; }
+  .hero-meaning { font-size: 13px; }
+  .stage-list { grid-template-columns: 1fr; gap: 8px; margin: 24px 0 23px; }
+  .stage-preview { min-height: auto; display: grid; grid-template-columns: 1fr; gap: 3px; padding: 12px 14px; }
+  .stage-preview strong { font-size: 15px; }
+  .stage-preview small { font-size: 12px; }
+  .home-actions { flex-direction: column; align-items: stretch; gap: 10px; text-align: center; }
+  .home-actions .primary { width: 100%; }
+  .meta span { display: inline; }
+  .game-card { padding: 20px 17px; min-height: auto; }
+  .progress-unit .name { font-size: 11px; }
+  .progress-unit .zh { font-size: 10px; }
+  .game-top { gap: 5px; }
+  .instruction { font-size: 17px; }
+  .instruction-zh { font-size: 12px; }
+  .question-count { font-size: 11px; white-space: nowrap; }
+  .prompt { margin: 23px auto; min-height: 144px; }
+  .choices { gap: 7px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .choice { font-size: 25px; min-height: 66px; padding: 8px 4px; }
+  .choice-key { display: none; }
+  .choice.han-choice { font-size: 32px; }
+  .feedback { padding: 13px; gap: 12px; grid-template-columns: 1fr; margin-top: 14px; }
+  .feedback .primary { width: 100%; }
+  .chain { font-size: 20px; gap: 7px; }
+  .feedback-example { font-size: 12px; }
+  .game-footer { margin-top: 14px; }
+  .game-footer .keyboard { display: none; }
+  .fill-pair { padding: 13px 10px 14px; }
+  .transition-card, .result-card { padding: 25px 19px; }
+  .result-stage { padding: 11px; }
+  .result-stage strong { font-size: 24px; }
+  .result-stage small { font-size: 11px; }
+  .result-stages { gap: 7px; margin-top: 20px; }
+  .result-hero { display: block; }
+  .result-hero .score-big { margin: 16px 0 0; }
+  .result-actions .primary, .result-actions .ghost { width: 100%; }
+  .mistake-row { padding: 10px; gap: 10px; }
+  .mistake-word, .mistake-row .answer-text { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="flower" aria-hidden="true">✿</span><div>Tiếng Đài · Lượng từ<span class="brand-zh" lang="zh-Hant">台語量詞／分類詞學習</span></div></div>
+    <button type="button" class="ghost" id="home-button" hidden>⌂ Trang chủ <span lang="zh-Hant">首頁</span></button>
+  </header>
+
+  <main id="app">
+    <section id="home-screen">
+      <div class="card home-card">
+        <div class="hero">
+          <div>
+            <h1>Học lượng từ tiếng Đài qua từ Hán Việt</h1>
+            <p class="subtitle" lang="zh-Hant">從漢越詞學習台語量詞</p>
+            <p class="hero-meaning">Dùng kiến thức tiếng Việt để học 5 lượng từ tiếng Đài.<span lang="zh-Hant">利用越南語的既有知識，學習五個台語量詞。</span></p>
+          </div>
+          <div class="hero-character" aria-hidden="true" lang="zh-Hant">量</div>
+        </div>
+        <div class="stage-list">
+          <div class="stage-preview"><span class="stage-label">Bước 1 · 第一關</span><strong>Từ Hán Việt → Chữ Hán</strong><small lang="zh-Hant">漢越詞 → 漢字</small></div>
+          <div class="stage-preview"><span class="stage-label">Bước 2 · 第二關</span><strong>Chữ Hán → Tiếng Đài</strong><small lang="zh-Hant">漢字 → 臺羅</small></div>
+          <div class="stage-preview"><span class="stage-label">Bước 3 · 第三關</span><strong>Điền lượng từ</strong><small lang="zh-Hant">台語量詞填空</small></div>
+        </div>
+        <div class="home-actions">
+          <button class="primary" id="start-button" type="button">Bắt đầu · 開始 →</button>
+          <div class="meta">3 bước · 15 câu hỏi <span lang="zh-Hant">三關・共十五題・不限時間</span></div>
+        </div>
+      </div>
+      <details class="sources">
+        <summary>Tài liệu tham khảo · 參考資料</summary>
+        <ul>
+          <li lang="zh-Hant">教育部《臺灣台語常用詞辭典》： <a href="https://sutian.moe.edu.tw/zh-hant/su/2860/" target="_blank" rel="noopener">位</a>、<a href="https://sutian.moe.edu.tw/zh-hant/su/9149/" target="_blank" rel="noopener">間</a>、<a href="https://sutian.moe.edu.tw/zh-hant/su/1384/" target="_blank" rel="noopener">包</a>、<a href="https://sutian.moe.edu.tw/zh-hant/su/4495/" target="_blank" rel="noopener">門</a>、<a href="https://sutian.moe.edu.tw/zh-hant/su/5120/" target="_blank" rel="noopener">段</a>。</li>
+          <li>Alves, M. J. (2007). <a href="https://www.researchgate.net/profile/Mark-Alves/publication/275333050_Sino-Vietnamese_Grammatical_Borrowing_An_Overview/links/5537a8750cf218056e9569dd/Sino-Vietnamese-Grammatical-Borrowing-An-Overview.pdf" target="_blank" rel="noopener">Sino-Vietnamese Grammatical Borrowing: An Overview.</a></li>
+          <li><a href="https://hvdic.thivien.net/" target="_blank" rel="noopener">Hán Nôm Thi Viện</a> · 漢越音。</li>
+        </ul>
+        Một số ví dụ được biên soạn cho bài học. <span lang="zh-Hant">部分例句為教學改寫。教材設計：高橋空矢。</span>
+      </details>
+    </section>
+    <section id="play-screen" hidden>
+      <div id="progress" class="progress-header" aria-label="Tiến độ · 學習進度"></div>
+      <div class="card game-card">
+        <div class="game-top">
+          <div>
+            <div class="kicker" id="stage-kicker"></div>
+            <h2 class="instruction" id="instruction" tabindex="-1"></h2>
+            <p class="instruction-zh" id="instruction-zh" lang="zh-Hant"></p>
+          </div>
+          <div class="question-count" id="question-count"></div>
+        </div>
+        <div class="prompt" id="prompt"></div>
+        <div class="choice-label">Chọn một đáp án · <span lang="zh-Hant">請選擇答案</span></div>
+        <div class="choices" id="choices" role="group" aria-label="Các đáp án · 選項"></div>
+        <div id="feedback" class="feedback" hidden>
+          <div id="feedback-content" role="status" aria-live="polite" aria-atomic="true"></div>
+          <button class="primary" type="button" id="next-button">Tiếp theo · 下一題 →</button>
+        </div>
+        <div class="game-footer"><span id="score-live"></span><span class="keyboard">Phím 1–5 · <span lang="zh-Hant">數字鍵作答</span></span></div>
+      </div>
+    </section>
+    <section id="transition-screen" hidden>
+      <div class="card transition-card" id="transition-content"></div>
+    </section>
+    <section id="result-screen" hidden>
+      <div class="card result-card" id="result-content"></div>
+    </section>
+  </main>
+</div>
+<script>
+"use strict";
+
+// The five vocabulary items taught in the accompanying presentation.
+// Romanization uses the citation-tone form of Taiwan Minnan (臺羅).
+const WORDS = Object.freeze([
+  { id:"wei", han:"位", vn:"vị", tw:"uī", vnBefore:"một", vnAfter:"khách", hnAfter:"人客", twAfter:"lâng-kheh" },
+  { id:"jian", han:"間", vn:"gian", tw:"king", vnBefore:"một", vnAfter:"phòng", hnAfter:"房間", twAfter:"pâng-king" },
+  { id:"bao", han:"包", vn:"bao", tw:"pau", vnBefore:"một", vnAfter:"gạo", hnAfter:"米", twAfter:"bí" },
+  { id:"men", han:"門", vn:"môn", tw:"mn̂g", vnBefore:"một", vnAfter:"học", hnAfter:"功課", twAfter:"kong-khò" },
+  { id:"duan", han:"段", vn:"đoạn", tw:"tuānn", vnBefore:"một", vnAfter:"truyện", hnAfter:"故事", twAfter:"kòo-sū" }
+]);
+const STAGES = Object.freeze([
+  { vi:"Từ Hán Việt → Chữ Hán", zh:"漢越詞 → 漢字", short:"Chữ Hán", instruction:"Từ Hán Việt này ứng với chữ Hán nào?", instructionZh:"這個漢越詞對應哪一個漢字？", choice:"han" },
+  { vi:"Chữ Hán → Tiếng Đài", zh:"漢字 → 臺羅", short:"Tiếng Đài", instruction:"Chữ Hán này đọc thế nào trong tiếng Đài?", instructionZh:"這個漢字的台語讀音是什麼？", choice:"tw" },
+  { vi:"Điền lượng từ", zh:"台語量詞填空", short:"Điền lượng từ", instruction:"Dựa vào tiếng Việt, hãy điền lượng từ tiếng Đài.", instructionZh:"參考越南語，填入正確的台語量詞。", choice:"tw" }
+]);
+const $ = id => document.getElementById(id);
+const screens = ["home","play","transition","result"];
+let state = null;
+let visibleScreen = "home";
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function showScreen(name) {
+  visibleScreen = name;
+  for (const screen of screens) $(screen + "-screen").hidden = screen !== name;
+  $("home-button").hidden = name === "home";
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+function startGame() {
+  state = {
+    mode:"main",
+    questions: STAGES.flatMap((stage, index) => shuffle(WORDS).map(word => ({ stage:index, word }))),
+    optionOrders: STAGES.map(() => shuffle(WORDS)),
+    index:0,
+    answered:false,
+    attempts:[],
+    reviewAttempts:[],
+    pendingReview:[],
+    selected:null
+  };
+  renderQuestion();
+}
+
+function getCurrentQuestion() {
+  return state.questions[state.index];
+}
+
+function mainCorrect() {
+  return state.attempts.filter(attempt => attempt.correct).length;
+}
+
+function stageScore(stage) {
+  const attempts = state.attempts.filter(attempt => attempt.stage === stage);
+  return { correct:attempts.filter(attempt => attempt.correct).length, total:attempts.length };
+}
+
+function goHome() {
+  if (visibleScreen === "play" || visibleScreen === "transition") {
+    if (!window.confirm("Về trang chủ và kết thúc lượt học này?\n返回首頁並結束本次學習？")) return;
+  }
+  state = null;
+  showScreen("home");
+  $("start-button").focus({preventScroll:true});
+}
+
+function vnPhrase(word) {
+  return word.vnBefore + " " + word.vn + " " + word.vnAfter;
+}
+
+function hanPhrase(word) {
+  return "一" + word.han + word.hnAfter;
+}
+
+function romanPhrase(word) {
+  return "tsi̍t " + word.tw + " " + word.twAfter;
+}
+
+function vnMarkup(word) {
+  return word.vnBefore + " <em>" + word.vn + "</em> " + word.vnAfter;
+}
+
+function currentOptions(question) {
+  return state.optionOrders[question.stage];
+}
+
+function renderProgress() {
+  if (state.mode === "review") {
+    const done = state.reviewAttempts.length;
+    const total = state.questions.length;
+    $("progress").innerHTML = '<div class="progress-unit active"><span class="name">Ôn tập · 錯題複習 (' + done + '/' + total + ')</span><div class="track"><div class="fill" style="width:' + (done / total * 100) + '%"></div></div></div>';
+    return;
+  }
+  const currentStage = getCurrentQuestion().stage;
+  $("progress").innerHTML = '<div class="progress-stages">' + STAGES.map((stage, index) => {
+    const done = stageScore(index).total;
+    const classes = index === currentStage ? "active" : done === WORDS.length ? "complete" : "";
+    return '<div class="progress-unit ' + classes + '"><span class="name">' + (index+1) + '. ' + stage.short + '</span><span class="zh" lang="zh-Hant">' + stage.zh + '</span><div class="track"><div class="fill" style="width:' + (done / WORDS.length * 100) + '%"></div></div></div>';
+  }).join("") + '</div>';
+}
+
+function renderPrompt(question, reveal = false) {
+  const {word, stage} = question;
+  if (stage === 0) {
+    $("prompt").innerHTML = '<div class="prompt-label">Từ Hán Việt · 漢越詞</div><div class="bigword">' + word.vn + '</div><div class="example">' + vnMarkup(word) + '</div>';
+  } else if (stage === 1) {
+    $("prompt").innerHTML = '<div class="prompt-label">Chữ Hán · 漢字</div><div class="bigword han" lang="zh-Hant">' + word.han + '</div>';
+  } else {
+    const blankHan = reveal ? word.han : "＿";
+    const blankTw = reveal ? word.tw : "___";
+    const blankClass = reveal ? " revealed" : "";
+    $("prompt").innerHTML = '<div class="fill-prompt"><div><div class="prompt-label">Tiếng Việt · 越南語</div><div class="fill-vn">' + vnMarkup(word) + '</div></div><div class="fill-pair"><div class="prompt-label">Tiếng Đài · 台語</div><div class="fill-han" lang="zh-Hant">一<span class="blank' + blankClass + '">' + blankHan + '</span>' + word.hnAfter + '</div><div class="fill-roman" lang="nan-Latn">tsi̍t <span class="blank roman-blank' + blankClass + '">' + blankTw + '</span> ' + word.twAfter + '</div></div></div>';
+  }
+}
+
+function renderQuestion() {
+  const question = getCurrentQuestion();
+  const stage = STAGES[question.stage];
+  state.answered = false;
+  state.selected = null;
+  showScreen("play");
+  renderProgress();
+  $("stage-kicker").textContent = (state.mode === "review" ? "Ôn tập · 複習" : "Bước " + (question.stage + 1) + " / 3 · 第 " + (question.stage + 1) + " 關");
+  $("instruction").textContent = stage.instruction;
+  $("instruction-zh").textContent = stage.instructionZh;
+  const num = state.mode === "review" ? state.index + 1 : state.index % WORDS.length + 1;
+  const total = state.mode === "review" ? state.questions.length : WORDS.length;
+  $("question-count").textContent = "Câu " + num + " / " + total;
+  renderPrompt(question);
+  $("choices").replaceChildren();
+  currentOptions(question).forEach((word, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice" + (stage.choice === "han" ? " han-choice" : "");
+    button.dataset.id = word.id;
+    button.innerHTML = '<span class="choice-key" aria-hidden="true">' + (i + 1) + '</span><span lang="' + (stage.choice === "han" ? "zh-Hant" : "nan-Latn") + '">' + word[stage.choice] + '</span>';
+    button.addEventListener("click", () => answer(word.id));
+    $("choices").append(button);
+  });
+  $("feedback").hidden = true;
+  $("feedback").className = "feedback";
+  $("feedback-content").replaceChildren();
+  updateLiveScore();
+  $("instruction").focus({preventScroll:true});
+}
+
+function updateLiveScore() {
+  if (state.mode === "main") {
+    $("score-live").innerHTML = "Đúng · 答對 <strong>" + mainCorrect() + " / 15</strong>";
+  } else {
+    const count = state.reviewAttempts.filter(attempt => attempt.correct).length;
+    $("score-live").innerHTML = "Đúng · 答對 <strong>" + count + " / " + state.questions.length + "</strong>";
+  }
+}
+
+function answer(selectedId) {
+  if (visibleScreen !== "play" || !state || state.answered) return;
+  const question = getCurrentQuestion();
+  const {word, stage} = question;
+  const selectedWord = WORDS.find(candidate => candidate.id === selectedId);
+  if (!selectedWord) return;
+  const correct = selectedId === word.id;
+  const attempt = { stage, word, correct, selectedId };
+  state.answered = true;
+  state.selected = selectedId;
+  if (state.mode === "main") {
+    state.attempts.push(attempt);
+  } else {
+    state.reviewAttempts.push(attempt);
+  }
+  for (const button of $("choices").querySelectorAll("button")) {
+    const isCorrect = button.dataset.id === word.id;
+    const isSelected = button.dataset.id === selectedId;
+    button.disabled = true;
+    if (isCorrect) {
+      button.classList.add("correct");
+      button.insertAdjacentHTML("beforeend", '<span class="choice-status">✓ Đúng</span>');
+    } else if (isSelected) {
+      button.classList.add("incorrect");
+      button.insertAdjacentHTML("beforeend", '<span class="choice-status">✕ Sai</span>');
+    } else {
+      button.classList.add("dimmed");
+    }
+  }
+  if (stage === 2) renderPrompt(question, true);
+  $("feedback").className = "feedback " + (correct ? "good" : "bad");
+  $("feedback-content").innerHTML =
+    '<div class="feedback-title">' + (correct ? "✓ Chính xác! · 答對了！" : "✕ Chưa đúng · 答錯了") + '</div>' +
+    '<div class="chain"><span>' + word.vn + '</span><span class="arrow">→</span><span lang="zh-Hant">' + word.han + '</span><span class="arrow">→</span><span lang="nan-Latn">' + word.tw + '</span></div>' +
+    '<div class="feedback-example">' + vnPhrase(word) + '　｜　<span lang="zh-Hant">' + hanPhrase(word) + '</span>　<span lang="nan-Latn">' + romanPhrase(word) + '</span></div>';
+  const isFinalQuestion = state.index === state.questions.length - 1;
+  const isStageEnd = state.mode === "main" && (state.index + 1) % WORDS.length === 0;
+  $("next-button").textContent = isFinalQuestion ? "Kết quả · 查看結果 →" : isStageEnd ? "Hoàn thành · 完成本關 →" : "Tiếp theo · 下一題 →";
+  $("feedback").hidden = false;
+  renderProgress();
+  updateLiveScore();
+  if (window.innerWidth <= 650) $("feedback").scrollIntoView({block:"nearest", behavior:"instant"});
+  $("next-button").focus({preventScroll:true});
+}
+
+function advance() {
+  if (!state || !state.answered || visibleScreen !== "play") return;
+  const question = getCurrentQuestion();
+  if (state.index === state.questions.length - 1) {
+    if (state.mode === "review") {
+      state.pendingReview = state.reviewAttempts.filter(attempt => !attempt.correct);
+      renderResult(true);
+    } else {
+      state.pendingReview = state.attempts.filter(attempt => !attempt.correct);
+      renderResult(false);
+    }
+    return;
+  }
+  if (state.mode === "main" && (state.index + 1) % WORDS.length === 0) {
+    renderTransition(question.stage);
+    return;
+  }
+  state.index++;
+  renderQuestion();
+}
+
+function renderTransition(stage) {
+  showScreen("transition");
+  const score = stageScore(stage);
+  const next = STAGES[stage + 1];
+  const heading = stage === 0 ? "Hoàn thành bước 1!" : "Hoàn thành bước 2!";
+  const reviewChips = WORDS.map(word => '<div class="word-chip">' + (stage === 0 ? word.vn + ' → <span lang="zh-Hant">' + word.han + '</span>' : '<span lang="zh-Hant">' + word.han + '</span> → ' + word.tw) + '</div>').join("");
+  $("transition-content").innerHTML =
+    '<div class="kicker">Bước ' + (stage + 1) + ' / 3 · 第 ' + (stage + 1) + ' 關</div>' +
+    '<h2>' + heading + '</h2><p class="zh-sub" lang="zh-Hant">本關完成</p>' +
+    '<div class="score-big">' + score.correct + '<span> / 5</span></div><p class="meta">Câu đúng · 答對題數</p>' +
+    '<div class="transition-words">' + reviewChips + '</div>' +
+    '<div class="transition-next">Bước tiếp theo · 下一關<strong>' + next.vi + '</strong><span lang="zh-Hant">' + next.zh + '</span></div>' +
+    '<button class="primary" type="button" id="next-stage-button">Tiếp tục · 開始下一關 →</button>';
+  $("next-stage-button").addEventListener("click", () => {
+    state.index++;
+    renderQuestion();
+  });
+  $("next-stage-button").focus({preventScroll:true});
+}
+
+function renderResult(afterReview) {
+  showScreen("result");
+  const correct = mainCorrect();
+  const allCorrect = correct === 15;
+  const pending = state.pendingReview;
+  const reviewCount = afterReview ? state.reviewAttempts.filter(attempt => attempt.correct).length : 0;
+  const reviewTotal = afterReview ? state.reviewAttempts.length : 0;
+  const title = afterReview ? (pending.length ? "Đã hoàn thành lượt ôn tập!" : "Bạn đã ôn đúng tất cả!") : "Hoàn thành bài học!";
+  const subtitle = afterReview ? (pending.length ? "本輪錯題複習完成" : "所有錯題均已答對") : "三關學習完成";
+  const stageCards = STAGES.map((stage, index) => '<div class="result-stage"><small>' + stage.vi + '</small><small lang="zh-Hant">' + stage.zh + '</small><strong>' + stageScore(index).correct + ' / 5</strong></div>').join("");
+  const mistakes = pending.map(attempt => {
+    const {word,stage,selectedId} = attempt;
+    const stageInfo = STAGES[stage];
+    const chosen = WORDS.find(w => w.id === selectedId);
+    return '<div class="mistake-row"><div><div class="mistake-word">' + word.vn + ' → <span lang="zh-Hant">' + word.han + '</span> → ' + word.tw + '</div><div class="mistake-detail">Bước ' + (stage+1) + ' · ' + stageInfo.zh + '　｜　Đã chọn / 你的答案: ' + chosen[stageInfo.choice] + '</div></div><span class="answer-text">' + word[stageInfo.choice] + ' ✓</span></div>';
+  }).join("");
+  $("result-content").innerHTML =
+    '<div class="result-hero"><div><div class="kicker">Kết quả · 學習成果</div><h2>' + title + '</h2><p class="zh-sub">' + subtitle + '</p></div><div class="score-big">' + correct + '<span> / 15</span></div></div>' +
+    '<div class="notice">Kết quả lần đầu · 初次作答成績</div><div class="result-stages">' + stageCards + '</div>' +
+    (afterReview ? '<p class="notice">Lượt ôn tập vừa rồi · 本輪複習：<strong>' + reviewCount + ' / ' + reviewTotal + '</strong></p>' : '') +
+    '<div class="result-section">' +
+    (pending.length ? '<h3>Câu cần ôn tập · 待複習錯題（' + pending.length + '）</h3><div class="mistakes">' + mistakes + '</div>' : '<h3>' + (allCorrect ? '✓ Tuyệt vời! · 全部答對！' : '✓ Tất cả câu sai đã được sửa · 所有錯題已答對！') + '</h3><p class="meta">Bạn đã hoàn thành cả ba bước học. <span lang="zh-Hant">已完成三階段量詞練習。</span></p>') +
+    '</div><div class="result-actions">' +
+    (pending.length ? '<button class="primary" id="review-button" type="button">Ôn lại câu sai · 複習錯題 →</button>' : '') +
+    '<button class="' + (pending.length ? 'ghost' : 'primary') + '" id="restart-button" type="button">Làm lại · 再挑戰</button><button class="ghost" id="result-home-button" type="button">Trang chủ · 首頁</button></div>';
+  if (pending.length) $("review-button").addEventListener("click", startReview);
+  $("restart-button").addEventListener("click", startGame);
+  $("result-home-button").addEventListener("click", goHome);
+  (pending.length ? $("review-button") : $("restart-button")).focus({preventScroll:true});
+}
+
+function startReview() {
+  if (!state.pendingReview.length) return;
+  state.mode = "review";
+  state.questions = shuffle(state.pendingReview.map(attempt => ({stage:attempt.stage, word:attempt.word})));
+  state.optionOrders = STAGES.map(() => shuffle(WORDS));
+  state.index = 0;
+  state.reviewAttempts = [];
+  renderQuestion();
+}
+
+$("start-button").addEventListener("click", startGame);
+$("home-button").addEventListener("click", goHome);
+$("next-button").addEventListener("click", advance);
+document.addEventListener("keydown", event => {
+  if (visibleScreen !== "play" || !state || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (!state.answered && /^[1-5]$/.test(event.key)) {
+    const option = currentOptions(getCurrentQuestion())[Number(event.key) - 1];
+    if (option) {
+      event.preventDefault();
+      answer(option.id);
+    }
+  }
+});
+</script>
+</body>
+</html>
